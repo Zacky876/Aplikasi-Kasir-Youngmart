@@ -384,6 +384,15 @@ public class kasir extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(null, "Masukkan uang bayar!");
             return;
         }
+        
+        if (!bayartxt.getText().matches("[0-9]+")) {
+            JOptionPane.showMessageDialog(null, 
+                "Uang bayar tidak valid! Hanya angka yang diperbolehkan.", 
+                "Input Tidak Valid", 
+                JOptionPane.ERROR_MESSAGE);
+            bayartxt.requestFocus();
+            return;
+        }
 
         int kembali = Integer.parseInt(kembaliantxt.getText().replaceAll("[^0-9-]", ""));
         if (kembali < 0) {
@@ -409,9 +418,11 @@ public class kasir extends javax.swing.JPanel {
                 Connection conn = null;
 
                 try {
+                    // Modul 9 - Database Transaction 
                     conn = Koneksi.getConnection();
                     conn.setAutoCommit(false);
-
+                    
+                    // Modul6 - Stored Procedur
                     CallableStatement cs = conn.prepareCall("{call simpan_transaksi(?,?,?,?)}");
                     cs.setString(1, idUser);
                     cs.setString(2, tanggal);
@@ -438,10 +449,12 @@ public class kasir extends javax.swing.JPanel {
                     }
 
                     pstDetail.executeBatch();
+                    // Disini untuk penutup Database Transaction
                     conn.commit();
                     cs.close();
                     pstDetail.close();
-
+                    
+                    // ada rollback jika eror
                 } catch (Exception e) {
                     if (conn != null) conn.rollback();
                     throw e;
@@ -476,11 +489,28 @@ public class kasir extends javax.swing.JPanel {
 
     private void bayartxtKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_bayartxtKeyReleased
 
-        if (!bayartxt.getText().isEmpty()) {
-            hitungKembalian();
+        String input = bayartxt.getText();
+
+        if (!input.isEmpty()) {
+            if (!input.matches("[0-9]+")) {
+                bayartxt.setBackground(new java.awt.Color(255, 153, 153));
+                kembaliantxt.setText("Rp. 0");
+                JOptionPane.showMessageDialog(null, 
+                    "Input tidak valid! Hanya angka yang diperbolehkan.", 
+                    "Peringatan", 
+                    JOptionPane.WARNING_MESSAGE);
+                // Hapus karakter non-angka otomatis
+                bayartxt.setText(input.replaceAll("[^0-9]", ""));
+                bayartxt.setBackground(java.awt.Color.WHITE);
+                hitungKembalian();
+            } else {
+                bayartxt.setBackground(java.awt.Color.WHITE);
+                hitungKembalian();
+            }
         } else {
-            kembaliantxt.setText("0");
-    }
+            bayartxt.setBackground(java.awt.Color.WHITE);
+            kembaliantxt.setText("Rp. 0");
+        }
     }//GEN-LAST:event_bayartxtKeyReleased
 
     private void nm_barangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nm_barangActionPerformed

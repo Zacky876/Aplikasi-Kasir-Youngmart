@@ -222,7 +222,7 @@ public class DataBarang extends javax.swing.JPanel {
     }
     
     public void editBarang(String idBarang) {
-        menu.showForm(new form_admin("Update Barang", idBarang));
+        menu.showForm(new form_admin(menu, "Update Barang", idBarang));
     }
 
     // Dipanggil saat tombol Hapus diklik
@@ -255,7 +255,7 @@ public class DataBarang extends javax.swing.JPanel {
         }
     }
 
-    // Renderer: menampilkan dua tombol di setiap baris kolom Aksi
+    // Renderer tampilan dua tombol di setiap baris kolom Aksi
     class AksiButtonRenderer extends JPanel implements TableCellRenderer {
         private JButton btnEdit = new JButton("Edit");
         private JButton btnHapus = new JButton("Hapus");

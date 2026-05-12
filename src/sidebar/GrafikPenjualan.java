@@ -28,7 +28,7 @@ public class GrafikPenjualan extends javax.swing.JPanel {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
         try (Connection conn = ta_semester2.Koneksi.getConnection()) {
-
+//          Modul 3 - Fungsi Agregat
             String sql = "SELECT k.category, SUM(dt.jumlah) AS total_terjual " +
                 "FROM detail_transaksi dt " +
                 "JOIN barang b ON dt.id_barang = b.id_barang " +

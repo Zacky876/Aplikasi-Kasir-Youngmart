@@ -14,20 +14,22 @@ public class form_admin extends javax.swing.JPanel {
     private String mode;
     private menu_utama menu;
     
-    public form_admin(String mode) {
-    initComponents();
-    this.mode = mode;
-    loadKategori();
+    public form_admin(menu_utama menu, String mode) {
+        this.menu = menu;
+        initComponents();
+        this.mode = mode;
 
-    nama_halaman.setText(mode);
-    
-    if (mode.equalsIgnoreCase("Tambah Barang")) {
-        generateId();
-        tf_id.setEnabled(false);
+        loadKategori();
+
+        nama_halaman.setText(mode);
+
+        if (mode.equalsIgnoreCase("Tambah Barang")) {
+            generateId();
+            tf_id.setEnabled(false);
+        }
     }
-}
-    
-    public form_admin(String mode, String idBarang) {
+    // Overloading 
+    public form_admin(menu_utama menu, String mode, String idBarang) {
         this.menu = menu;
         initComponents();
         
@@ -62,7 +64,10 @@ public class form_admin extends javax.swing.JPanel {
             System.out.println("ID dicari: " + idBarang);
              
             Connection conn = Koneksi.getConnection();
-            String sql = "SELECT b.*, k.category FROM barang b JOIN kategori k ON b.id_kategori = k.id_kategori WHERE b.id_barang=?";
+            // Modul 5 4 - Join dan sub query
+            String sql = "SELECT b.*, " +
+             "(SELECT category FROM kategori k WHERE k.id_kategori = b.id_kategori) AS category " +
+             "FROM barang b WHERE b.id_barang=?";
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, idBarang);
 
@@ -277,6 +282,7 @@ public class form_admin extends javax.swing.JPanel {
                 ps.executeUpdate();
 
                 JOptionPane.showMessageDialog(null, "Data berhasil ditambahkan!");
+                menu.showForm(new DataBarang(menu));
                 clearForm();
                 generateId();
             }
@@ -294,6 +300,7 @@ public class form_admin extends javax.swing.JPanel {
                 ps.executeUpdate();
 
                 JOptionPane.showMessageDialog(null, "Data berhasil diupdate!");
+                menu.showForm(new DataBarang(menu));
             }
 
         } catch (NumberFormatException e) {

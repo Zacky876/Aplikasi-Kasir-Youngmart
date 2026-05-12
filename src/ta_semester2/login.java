@@ -6,19 +6,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
-import sidebar.PanelImage;
-
-
 
 public class login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(login.class.getName());
     
     Connection conn = Koneksi.getConnection();
-  
+ 
     public login() {
-        initComponents();
-        
+        initComponents();  
         
     }
 
@@ -70,7 +66,7 @@ public class login extends javax.swing.JFrame {
     }//GEN-LAST:event_usernametxtActionPerformed
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-
+// Modul 7 Exception Handling
         try {
             String sql = "SELECT * FROM user WHERE username=? AND password=?";
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -81,41 +77,38 @@ public class login extends javax.swing.JFrame {
             ResultSet rs = ps.executeQuery();
             
             if (rs.next()) {
-            String role = rs.getString("role");
-            String id_user = rs.getString("id_user");
-            String username = usernametxt.getText();
+                String role = rs.getString("role");
+                String id_user = rs.getString("id_user");
+                String username = usernametxt.getText();
 
-            user user;
+                user user;
 
-            if (role.equalsIgnoreCase("admin")) {
-                user = new admin(username, role, id_user);
+    //========== Modul 3 INHERITANCE atau Pewarisan Dari Admin dan user untuk perpindahan halaman ==========
+                if (role.equalsIgnoreCase("admin")) {
+                    user = new admin(username, role, id_user);
+                } else {
+                    user = new kasir(username, role, id_user);
+                }
+
+                user.aksesMenu(); //abstract
+
+                JOptionPane.showMessageDialog(null, "Login berhasil sebagai " + user.getRole());
+
+                new sidebar.menu_utama(user.getRole(), user.getIdUser(), user.username).setVisible(true);
+                this.dispose();
+
             } else {
-                user = new kasir(username, role, id_user);
+                JOptionPane.showMessageDialog(null, "Username atau Password salah!");
             }
-
-            user.aksesMenu(); //abstract
-
-            JOptionPane.showMessageDialog(null, "Login berhasil sebagai " + user.getRole());
-
-            new sidebar.menu_utama(user.getRole(), user.getIdUser(), user.username).setVisible(true);
-            this.dispose();
-
-        } else {
-            JOptionPane.showMessageDialog(null, "Username atau Password salah!");
-        }
         } catch (SQLException ex) {
             System.getLogger(login.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void pwtxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwtxtActionPerformed
-        tampil_struck();
-        
+
     }//GEN-LAST:event_pwtxtActionPerformed
 
-    void tampil_struck() {
-        
-    }
     public static void main(String args[]) {
         
         java.awt.EventQueue.invokeLater(() -> new login().setVisible(true));

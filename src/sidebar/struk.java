@@ -250,7 +250,7 @@ public class struk extends javax.swing.JPanel {
     try {
         Connection conn = Koneksi.getConnection();
         
-//      Modul view
+//      Modul 8 – VIEW dan relasi join 
         String sql = "SELECT * FROM v_struk WHERE id_transaksi = ?";
         
         PreparedStatement ps = conn.prepareStatement(sql);

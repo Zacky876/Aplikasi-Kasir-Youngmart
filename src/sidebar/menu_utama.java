@@ -10,8 +10,12 @@ public class menu_utama extends javax.swing.JFrame {
     private String namauser;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(menu_utama.class.getName());
 
+    // Construktor
     public menu_utama(String role, String id_user, String namauser) {
         initComponents();
+        
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        
         this.role = role;
         this.iduser = id_user;
         this.namauser = namauser;
@@ -206,8 +210,9 @@ public class menu_utama extends javax.swing.JFrame {
         }
     }
     
+    //Method Modular
     private void Halaman_admin() {
-        
+        // Penggunaan Object
         menu_item grafik = new menu_item("Dashboard", e -> {
             showForm(new GrafikPenjualan());
         });
@@ -217,7 +222,7 @@ public class menu_utama extends javax.swing.JFrame {
         });
 
         menu_item tambah = new menu_item("Tambah Barang", e -> {
-            showForm(new form_admin("Tambah Barang"));
+            showForm(new form_admin(this, "Tambah Barang"));
         });
 
         addmenu(grafik, data, tambah);
